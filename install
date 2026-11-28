@@ -71,6 +71,7 @@ Install() {
 	install_file set_dell_server_fans.sh
 	install_file install_corefreq.sh
 	install_file serverctl
+	install_file update_freetype.sh
 	printc 'Shell Scripts Installed' Green
 }
 

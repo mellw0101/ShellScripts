@@ -7,7 +7,12 @@ if [ $# -eq 0 ]; then
   DIR="$(pwd)"
 else
   DIR="$1"
+  # Check for passed arguments to append
+  if [ "$2" == "--args" ]; then
+    ARGS="$3"
+  fi
 fi
+
 
 if [[ -f "$DIR"/compile_commands.json ]]; then
   CONTINUE_LOOP="1"
@@ -45,7 +50,7 @@ for FILE in $(find "$DIR" -type f -name '*.cpp'); do
  -Wshadow -Wconversion -Wvla -Wdouble-promotion -Wmissing-noreturn -Wmissing-format-attribute -Wnonnull\
  -Wmissing-prototypes -fsigned-char -fstack-protector-strong -Wno-conversion -fno-common -Wunused-result\
  -Wimplicit-fallthrough -fdiagnostics-color=always -march=native -Rpass=loop-vectorize -mavx -Wno-vla\
- -I"$DIR"/src/include/ \
+ -I"$DIR"/src/include/ "$ARGS"\
  -o "$OUTPUT_PATH" \
  -c "$FILE""
 
@@ -77,7 +82,7 @@ for FILE in $(find "$DIR" -type f -name '*.c'); do
  -Wshadow -Wconversion -Wvla -Wdouble-promotion -Wmissing-noreturn -Wmissing-format-attribute\
  -Wmissing-prototypes -fsigned-char -fstack-protector-strong -Wno-conversion -fno-common -Wunused-result\
  -Wimplicit-fallthrough -fdiagnostics-color=always -march=native -Rpass=loop-vectorize -mavx -Wno-vla -std=gnu99\
- -I"$DIR"/src/include/ \
+ -I"$DIR"/src/include/ "$ARGS"\
  -o "$OUTPUT_PATH" \
  -c "$FILE""
 

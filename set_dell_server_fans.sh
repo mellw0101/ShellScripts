@@ -20,7 +20,7 @@ done
 
 if [ "$OP" == 1 ]; then
   # Enable control over fans.
-  ipmitool -I lanplus -H 192.168.0.33 -U root -P 225588 raw 0x30 0x30 0x01 0x00
+  ipmitool -I lanplus -H 192.168.0.3 -U root -P 225588 raw 0x30 0x30 0x01 0x00
   # Set fans to 8% speed.
-  ipmitool -I lanplus -H 192.168.0.33 -U root -P 225588 raw 0x30 0x30 0x02 0xff $FAN_SPEED  
+  ipmitool -I lanplus -H 192.168.0.3 -U root -P 225588 raw 0x30 0x30 0x02 0xff $FAN_SPEED  
 fi

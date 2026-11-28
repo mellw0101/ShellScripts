@@ -1,0 +1,28 @@
+cat > ~/rename_input_family.py <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+
+if len(sys.argv) < 4:
+  print("usage: rename_input_family.py <fontfile> <old> <new>")
+  sys.exit(1)
+
+path = sys.argv[1]
+old = sys.argv[2]
+new = sys.argv[3]
+
+font = TTFont(path)
+name_table = font["name"].names
+
+def repl(s: str) -> str:
+  return s.replace(old, new)
+
+for rec in name_table:
+  try:
+    s = rec.toUnicode()
+  except Exception:
+    continue
+  if old in s:
+    rec.string = repl(s).encode(rec.getEncoding(), errors="replace")
+
+font.save(path)
+PY

@@ -1,0 +1,42 @@
+#!/bin/bash
+
+if [[ $# != 3 ]]; then
+  echo "Usage: $0 <Font Dir> <Old Family> <New Family>"
+  exit 1
+fi
+
+PY_FILE="/tmp/rename_font_family.py"
+
+cat > "$PY_FILE" <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+
+if len(sys.argv) < 4:
+  print("usage: rename_input_family.py <fontfile> <old> <new>")
+  sys.exit(1)
+
+path = sys.argv[1]
+old = sys.argv[2]
+new = sys.argv[3]
+
+font = TTFont(path)
+name_table = font["name"].names
+
+def repl(s: str) -> str:
+  return s.replace(old, new)
+
+for rec in name_table:
+  try:
+    s = rec.toUnicode()
+  except Exception:
+    continue
+  if old in s:
+    rec.string = repl(s).encode(rec.getEncoding(), errors="replace")
+
+font.save(path)
+PY
+
+find "$1" -type f \( -iname "*.ttf" -o -iname "*.off" \) -print0 |
+  while IFS= read -r -d '' f; do
+    python3 "$PY_FILE" "$f" "$2" "$3"
+  done
