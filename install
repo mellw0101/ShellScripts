@@ -72,6 +72,7 @@ Install() {
 	install_file install_corefreq.sh
 	install_file serverctl
 	install_file update_freetype.sh
+  install_file freetype-static-build.sh
 	printc 'Shell Scripts Installed' Green
 }
 
